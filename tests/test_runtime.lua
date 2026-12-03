@@ -207,4 +207,47 @@ assert(addon.ChooseMusicText("CHARGE")==nil)
 assert(addon.BuildText("CHARGE"):find("Trainingspuppe",1,true),
     "disabling MusicRP should restore normal targeted text")
 
+-- SavedVariables overrides must win over MusicRP and survive DB initialization.
+local personal = {
+    CHARGE = {ziel={"Treffer %s, 100%%!"}, gruppe={"Angriff bereit"}},
+    SHIELD_WALL = {"%s", "*hebt den Schild.*"},
+    PRIVATE_NOTE = {"Eigene Szene"},
+}
+addon.db.personalTexts = personal
+addon.InitializeDatabase()
+assert(addon.db.personalTexts == personal)
+addon.db.musicEnabled, addon.db.musicChance = true, 100
+addon.db.ambientEnabled = false
+addon.ResetAmbientTimer()
+addon.db.textChance, addon.db.cooldown = 100, 0
+state.hostile = true
+state.target = "Ziel%1"
+for _, lang in ipairs({"deDE","enUS","frFR"}) do
+    addon.db.outputLanguage = lang
+    assert(addon.BuildText("CHARGE") == "Treffer Ziel%1, 100%!")
+end
+env.issecretvalue = function(value) return value == "SECRET" end
+state.target = "SECRET"
+assert(addon.BuildText("CHARGE") == "Angriff bereit")
+state.target = "Trainingspuppe"
+state.hostile = false
+assert(addon.BuildText("CHARGE") == "Angriff bereit")
+state.hostile = true
+assert(addon.BuildText("SHIELD_WALL") == "*hebt den Schild.*")
+env.SlashCmdList.KRIEGERRP("SHIELD_WALL")
+assert(state.sent[#state.sent].channel == "EMOTE")
+assert(state.sent[#state.sent].line == "hebt den Schild.")
+env.SlashCmdList.KRIEGERRP("list")
+assert(table.concat(state.messages,"\n"):find("PRIVATE_NOTE",1,true))
+env.SlashCmdList.KRIEGERRP("PRIVATE_NOTE")
+assert(state.sent[#state.sent].line == "Eigene Szene")
+addon.db.personalTexts.CHARGE = {false,"","*","*broken","a|b","a\nb",string.rep("x",256),"%p"}
+assert(addon.BuildText("CHARGE") == addon.ChooseMusicText("CHARGE"))
+addon.db.personalTexts.CHARGE = {"%s"}
+state.target = string.rep("x",256)
+assert(addon.BuildText("CHARGE") == addon.ChooseMusicText("CHARGE"))
+addon.db.personalTexts = "invalid"
+addon.InitializeDatabase()
+assert(type(addon.db.personalTexts) == "table")
+assert(addon.db.personalTexts.PRIVATE_NOTE == nil)
 print("KriegerRP runtime smoke checks passed.")

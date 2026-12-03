@@ -1,4 +1,18 @@
-## 0.1.4: Mehrsprachige Zauber- und Ambient-Stimmen (Entwurf)
+## Aktueller Quellstand: Version `0.1.5`
+
+Persönliche Textpools in `KriegerRP_CharacterDB.personalTexts` haben Vorrang vor MusicRP, Rassen- und Standardtexten. Beispiel (SavedVariables bei beendetem Spiel bearbeiten, vorher sichern):
+
+```lua
+personalTexts = {
+    CHARGE = { ziel = {"Angriff auf %s!"}, gruppe = {"Angriff bereit!"} },
+    SHIELD_WALL = {"*hebt den Schild.*"},
+    PRIVATE_NOTE = {"Eine eigene Szene."},
+},
+```
+
+Flache Listen und strukturierte Pools sind möglich. `%s` wird nur für ein gültiges, zur Fähigkeit passendes Ziel ersetzt; `%%` steht für ein Prozentzeichen. Ungültige Zeilen werden übersprungen; ohne brauchbare persönliche Zeile greifen die bestehenden Textpools. Eigene Schlüssel erscheinen in `/krp list` und sind manuell aufrufbar. Die vorhandenen Klassen-, Chance-, Cooldown- und Ambient-Regeln bleiben erhalten. Die Pools sind pro Charakter, nicht pro Sprache. RPTextStudio-Oberfläche und Ingame-Abnahme werden separat geprüft.
+
+## Historischer Quellstand 0.1.4: Mehrsprachige Zauber- und Ambient-Stimmen (Entwurf)
 
 In der nächsten Entwicklungsstufe der RP-AddOn-Familie ergänzt `locales/<Sprache>/VoicesExpansion.lua` die bestehenden Textpools **additiv** in `deDE`, `enUS` und `frFR`. Die neue Datei wird erst nach `Texts.lua` und `Ambient.lua` geladen, damit die Tabellen bereits existieren. Eigene Textänderungen bleiben erhalten.
 

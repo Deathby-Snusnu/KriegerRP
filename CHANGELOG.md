@@ -1,5 +1,17 @@
 # Changelog
 
+## Aktueller Quellstand: 0.1.5 (unveröffentlicht)
+
+Version `0.1.5` entspricht der aktuellen TOC.
+
+- Persönliche SavedVariables-Textpools vor MusicRP und Standardtexten, flache und strukturierte Listen, eigene manuelle Schlüssel.
+- Sichere Zielersetzung, Emote- und Längenvalidierung; ungültige Zeilen fallen auf vorhandene Pools zurück.
+- Bestehende Daten bleiben erhalten; Regressionstests und Dokumentation ergänzt.
+
+## Historischer Quellstand: 0.1.4
+
+- Mehrsprachige Zauber- und Ambient-Stimmen erweitert.
+
 ## 0.1.3 (unreleased)
 
 - Optionale MusicRP-Texte und Emotes in drei Sprachen für acht Fähigkeiten, inkl. neuer Schalter und Validierung.
