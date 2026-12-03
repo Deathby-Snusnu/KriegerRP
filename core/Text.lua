@@ -32,7 +32,7 @@ local function enemyName(key)
         return SafeUnitName("target")
     end
     if not targeted[key] or type(UnitExists) ~= "function" or not UnitExists("target") then return nil end
-    if type(UnitCanAttack) == "function" and not UnitCanAttack("player", "target") then return nil end
+    if type(UnitCanAttack) ~= "function" or not UnitCanAttack("player", "target") then return nil end
     if type(UnitIsUnit) == "function" and UnitIsUnit("target", "player") then return nil end
     if type(UnitName) ~= "function" then return nil end
     return SafeUnitName("target")
@@ -48,8 +48,10 @@ function addon.BuildText(key)
     local localized = addon.localeData[lang] or addon.localeData.deDE
     local entry = (localized.texts and localized.texts[key]) or
         (addon.localeData.deDE.texts and addon.localeData.deDE.texts[key])
-    if not entry then return nil end
     local target = enemyName(key)
+    local personal = addon.GetPersonalText(key, target)
+    if personal then return personal end
+    if not entry then return nil end
     local music = addon.ChooseMusicText and addon.ChooseMusicText(key)
     if music then return music end
     local pool = target and entry.ziel or entry.gruppe
