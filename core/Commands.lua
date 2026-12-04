@@ -147,7 +147,7 @@ end
 
 local function help()
     notify("/krp help | status | debug | list [racial|all]")
-    notify("/krp music on|off|status|chance 0-100")
+    addon.CommandHelp("/krp")
     notify("/krp <SCHLUESSEL> (z.B. SHIELD_BLOCK), /krp ambient [test|on|off|status]")
     notify("/krp chance 0-100 | cooldown 0-3600 | racial 0-100")
     notify("/krp ambient chance 0-100 | combat on/off | interval MIN MAX")
@@ -180,13 +180,18 @@ SlashCmdList["KRIEGERRP"] = function(message)
     local command, arg = input:match("^(%S+)%s*(.-)%s*$")
     command, arg = command and command:lower() or "help", arg or ""
     if not addon.ready or type(addon.db) ~= "table" then notify("Noch nicht initialisiert."); return end
+    if command == "lang" and arg == "" and addon.HasPersonalTextKey("LANG") then
+        addon.TryText("LANG")
+        return
+    end
+    if addon.HandleCommandQuery(command, arg, "/krp") then return end
     if command == "help" or command == "?" then help()
-    elseif command == "status" then status()
-    elseif command == "debug" then debug()
+    elseif command == "status" then addon.CommandStatus()
+    elseif command == "debug" then addon.CommandDebug("WARRIOR", "0.1.6")
     elseif command == "list" then listKeys(arg:lower())
     elseif command == "music" then MusicCommand(arg)
     elseif command == "ambient" then ambient(arg)
-    elseif command == "language" then
+    elseif command == "language" or command == "lang" then
         local lang = languages[arg:lower()]
         if not lang then notify("Benutzung: /krp language deDE|enUS|frFR"); return end
         addon.db.outputLanguage = lang
