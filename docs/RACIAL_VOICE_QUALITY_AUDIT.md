@@ -31,3 +31,7 @@ No exact duplicate racial dialogue lines in the core single-line tables, but rep
 ## Known limits
 
 This is a static contract test. It does not execute the WoW Lua runtime, verify meaningfulness of every sentence, or detect semantic near-duplicates. Separate runtime checks remain necessary.
+
+## 0.2.0: redaktionelle Welle
+
+Fünf Schlüssel (BATTLE_STANCE, DEFENSIVE_STANCE, BERSERKER_STANCE, SHIELD_WALL, BATTLE_SHOUT) wurden in allen zehn Rassenprofilen und drei Sprachen vollständig individuell neu geschrieben: 600 Originalvarianten, weiterhin vier pro Pool. Alle 430 Kernpools pro Sprache bleiben erhalten. Die exakte Duplikat-Obergrenze bleibt null; die neue Prüfung ersetzt keine semantische Inventur der übrigen 380 Pools pro Sprache.
