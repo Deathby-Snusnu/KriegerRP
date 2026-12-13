@@ -1,6 +1,6 @@
 ## Aktueller Quellstand: 0.2.0 (unveröffentlicht)
 
-- Alle drei Kampfhaltungen für zehn Volksprofile mit jeweils vier individuellen Originalvarianten pro Sprache neu verfasst; 430 Rassenpools pro Sprache erhalten.
+- Alle drei Kampfhaltungen, Schildwall und Schlachtruf für zehn Volksprofile mit jeweils vier individuellen Originalvarianten pro Sprache neu verfasst; 430 Rassenpools pro Sprache erhalten.
 - Keine neuen Cast-Zuordnungen, Chat-Events, Ziel- oder SavedVariables-Änderungen.
 
 ## Historischer Quellstand: 0.1.6 (unveröffentlicht)
