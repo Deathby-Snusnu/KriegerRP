@@ -1,11 +1,16 @@
-## Aktueller Quellstand: 0.1.6 (unveröffentlicht)
+## Aktueller Quellstand: 0.2.0 (unveröffentlicht)
+
+- Alle drei Kampfhaltungen für zehn Volksprofile mit jeweils vier individuellen Originalvarianten pro Sprache neu verfasst; 430 Rassenpools pro Sprache erhalten.
+- Keine neuen Cast-Zuordnungen, Chat-Events, Ziel- oder SavedVariables-Änderungen.
+
+## Historischer Quellstand: 0.1.6 (unveröffentlicht)
 
 - Version `0.1.6` entspricht der TOC.
 - Gemeinsame Konsolenhilfe, Status, Debug, Sprachalias lang und lesende Abfragen. Keine Änderung der Textpools oder SavedVariables.
 
 # Changelog
 
-## Aktueller Quellstand: 0.1.5 (unveröffentlicht)
+## Historischer Quellstand: 0.1.5 (unveröffentlicht)
 
 Version `0.1.5` entspricht der aktuellen TOC.
 
