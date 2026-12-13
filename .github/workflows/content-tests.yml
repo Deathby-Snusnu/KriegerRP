@@ -20,11 +20,18 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install Lua 5.1
-        run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - name: Install Lua 5.1 and 5.4
+        run: sudo apt-get update && sudo apt-get install -y lua5.1 lua5.4
 
       - name: Run text, license, and source checks
         run: python -m unittest discover -s tests -p "test_*.py" -v
 
       - name: Run WoW runtime smoke harness
         run: lua5.1 tests/test_runtime.lua
+
+      - name: Content wave in Lua 5.1 and 5.4
+        run: |
+          lua5.1 tests/test_content_wave.lua
+          lua5.4 tests/test_content_wave.lua
+      - name: WoW runtime smoke harness Lua 5.4
+        run: lua5.4 tests/test_runtime.lua

@@ -1,8 +1,12 @@
-## Aktueller Quellstand: Version `0.1.6`
+## Aktueller Quellstand: Version `0.2.0`
+
+Alle zehn vorhandenen Volksprofile erhalten für Kampf-, Verteidigungs- und Berserkerhaltung sowie Schildwall und Schlachtruf jeweils vier eigenständige Dialoge und Emotes in DE/EN/FR statt kombinierter Vorlagen. Die vollständige Rassenmatrix (430 Pools je Sprache) und alle 49 allgemeinen RP-Schlüssel bleiben erhalten. Zusätzlich 24 allgemeine RP-Aktionen (einschließlich aller sechs Alltagsszenen) sowie alle elf Ambient-Profile mit je einem Dialog-/Emote-Paar pro Sprache vertieft. Neue allgemeine Haltungs- und Schlachtruftexte setzen keine bestimmte Waffe oder einen Schild voraus. Schildfähigkeiten behalten ihre spezifische Ausrüstung. Keine Änderung an Zielauflösung, persönlichen Texten, Chat, Events oder SavedVariables. Ingame-Abnahme offen.
+
+## Historischer Quellstand: Version `0.1.6`
 
 Gemeinsame Konsolenhilfe, Status und Debug, Sprachalias `lang` und lesende Einstellungsabfragen für chance, cooldown, racial, language/lang und channel. Diagnose bleibt lokal; keine neuen Events oder Chat-Automatik. Bestehende Makros und Einstellungen bleiben erhalten.
 
-## Aktueller Quellstand: Version `0.1.5`
+## Historischer Quellstand: Version `0.1.5`
 
 Persönliche Textpools in `KriegerRP_CharacterDB.personalTexts` haben Vorrang vor MusicRP, Rassen- und Standardtexten. Beispiel (SavedVariables bei beendetem Spiel bearbeiten, vorher sichern):
 
