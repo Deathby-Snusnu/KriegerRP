@@ -1,4 +1,10 @@
-## Aktueller Quellstand: 0.2.0 (unveröffentlicht)
+## Aktueller Quellstand: 0.2.1 (unveröffentlicht)
+
+- `RECKLESS_SWINGS`: 4 Standard- und 40 eigenständige Volksvarianten je Sprache (132 neue Originalzeilen insgesamt).
+- Zielneutrale Ausgabe; keine neuen Events, keine Chat-Automatik, keine Änderung persönlicher Texte.
+- Prüfungen auf 50 allgemeine Schlüssel und 440 Rassenpools je Sprache aktualisiert; zentrale Registry-Integration separat.
+
+## Historischer Quellstand: 0.2.0 (unveröffentlicht)
 
 - Alle drei Kampfhaltungen, Schildwall und Schlachtruf für zehn Volksprofile mit jeweils vier individuellen Originalvarianten pro Sprache neu verfasst; 430 Rassenpools pro Sprache erhalten.
 - 24 allgemeine RP-Aktionen und elf Ambient-Profile um individuelle Originalpaare je Sprache ergänzt, inklusive der sechs manuellen Alltagsszenen.

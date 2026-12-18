@@ -44,12 +44,12 @@ class WarriorCreativeVoicesTests(unittest.TestCase):
             with self.subTest(locale=lang):
                 source = (ROOT / "locales" / lang / "Texts.lua").read_text(encoding="utf-8")
                 entries = ENTRY.findall(source)
-                self.assertEqual(len(entries), 43)
+                self.assertEqual(len(entries), 44)
                 keys = {key for key, *_ in entries}
                 if classes is None:
                     classes = keys
                 self.assertEqual(keys, classes)
-                self.assertEqual(len(keys), 43)
+                self.assertEqual(len(keys), 44)
                 for key, quoted_name, target, group in entries:
                     name = json.loads(quoted_name)
                     normal = parse_strings(group)
@@ -81,7 +81,7 @@ class WarriorCreativeVoicesTests(unittest.TestCase):
                 self.assertEqual(set(names), RACES)
                 self.assertEqual(len(names), 10)
                 entries = RACIAL_ENTRY.findall(racial)
-                self.assertEqual(len(entries), 430)
+                self.assertEqual(len(entries), 440)
                 seen = set()
                 for key, values in entries:
                     lines = parse_strings(values)

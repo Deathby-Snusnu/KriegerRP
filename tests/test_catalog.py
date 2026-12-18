@@ -16,7 +16,7 @@ EXPECTED = set((
     "MORTAL_STRIKE SPEARING_STRIKE SWEEPING_STRIKES BATTLE_SHOUT "
     "DEMORALIZING_SHOUT CLEAVE SLAM INTIMIDATING_SHOUT EXECUTE "
     "CHALLENGING_SHOUT BERSERKER_RAGE BERSERKER_STANCE INTERCEPT "
-    "WHIRLWIND PUMMEL BLOODTHIRST RECKLESSNESS PIERCING_HOWL "
+    "WHIRLWIND PUMMEL BLOODTHIRST RECKLESSNESS RECKLESS_SWINGS PIERCING_HOWL "
     "DEATH_WISH BLOODRAGE DEFENSIVE_STANCE SUNDER_ARMOR TAUNT "
     "SHIELD_BASH REVENGE SHIELD_BLOCK DISARM SHIELD_WALL "
     "SHIELD_SLAM LAST_STAND CONCUSSION_BLOW DEVASTATE"
@@ -33,7 +33,7 @@ class WarriorCatalogChecks(unittest.TestCase):
         self.assertIn("## OptionalDeps: RPChatMod", toc)
 
     def test_all_spells_and_races_covered(self):
-        self.assertEqual(len(EXPECTED), 43)
+        self.assertEqual(len(EXPECTED), 44)
         for lang in LOCALES:
             with self.subTest(locale=lang):
                 base = ROOT / "locales" / lang
@@ -41,7 +41,7 @@ class WarriorCatalogChecks(unittest.TestCase):
                 racial = (base / "Racial.lua").read_text(encoding="utf-8")
                 ambient = (base / "Ambient.lua").read_text(encoding="utf-8")
                 keys = KEY.findall(text)
-                self.assertEqual(len(keys), 43)
+                self.assertEqual(len(keys), 44)
                 self.assertEqual(set(keys), EXPECTED)
                 races = RACE.findall(racial)
                 self.assertEqual(len(races), 10)

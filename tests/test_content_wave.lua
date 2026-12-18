@@ -19,10 +19,10 @@ local function pair(p)
 end
 for _,lang in ipairs({"deDE","enUS","frFR"}) do
     local d=addon.localeData[lang]
-    assert(count(d.texts)==49 and count(d.racial)==10 and count(d.ambient)==11)
+    assert(count(d.texts)==50 and count(d.racial)==10 and count(d.ambient)==11)
     local seen={}
     for race,p in pairs(d.racial) do
-        assert(count(p)==43,race)
+        assert(count(p)==44,race)
         for _,key in ipairs(keys) do
             local pool=p[key]
             assert(#pool==4,race.."/"..key)
@@ -37,4 +37,4 @@ for _,lang in ipairs({"deDE","enUS","frFR"}) do
     for _,key in ipairs(expanded) do pair(d.texts[key].gruppe) end
     for _,p in pairs(d.ambient) do pair(p) end
 end
-print("KriegerRP: 49 general actions, 430 racial pools, 50 rewritten pools and 11 ambient profiles per language")
+print("KriegerRP: 50 general actions, 440 racial pools, 50 rewritten pools and 11 ambient profiles per language")
