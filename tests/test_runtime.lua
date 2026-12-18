@@ -67,6 +67,33 @@ assert(addon.db.ambientMinInterval==180 and addon.db.ambientMaxInterval==420)
 assert(addon.db.ambientEnabled==true)
 assert(type(addon.ResetAmbientTimer)=="function")
 addon.db.racialTextChance=0
+local prefix="|cffC79C6EKriegerRP:|r "
+for _, case in ipairs({
+    {"list invalid", "Benutzung: /krp list [racial|all]"},
+    {"ambient chance 101", "Benutzung: /krp ambient chance 0-100"},
+    {"ambient interval 420 180", "Benutzung: /krp ambient interval MIN MAX (30-7200s)"},
+    {"ambient invalid", "/krp ambient [test|on|off|status|chance 0-100|combat on/off|interval MIN MAX]"},
+    {"music chance 101", "Benutzung: /krp music chance 0-100"},
+    {"music invalid", "Benutzung: /krp music on|off|status|chance 0-100"},
+    {"language invalid", "Benutzung: /krp language deDE|enUS|frFR"},
+    {"channel INVALID", "Ungueltiger Kanal."},
+    {"chance 101", "Benutzung: /krp chance 0-100"},
+    {"racial 101", "Benutzung: /krp racial 0-100"},
+    {"invalid", "Unbekannter Faehigkeits-Schluessel: INVALID (/krp list)"},
+}) do
+    env.SlashCmdList.KRIEGERRP(case[1])
+    assert(state.messages[#state.messages]==prefix.."|cffFF6060"..case[2].."|r")
+end
+addon.ready=false
+env.SlashCmdList.KRIEGERRP("help")
+assert(state.messages[#state.messages]==prefix.."|cffFF6060Noch nicht initialisiert.|r")
+addon.ready=true
+state.class="MAGE"
+env.SlashCmdList.KRIEGERRP("ambient test")
+assert(state.messages[#state.messages]==prefix.."|cffFFD166Ambient derzeit blockiert (Klasse, Kampf, Cooldown oder Textchance).|r")
+state.class="WARRIOR"
+env.SlashCmdList.KRIEGERRP("channel")
+assert(state.messages[#state.messages]==prefix.."channel: SAY")
 
 local function noEnemy(key)
     local line=assert(addon.BuildText(key), "missing "..key)
