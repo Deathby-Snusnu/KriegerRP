@@ -1,4 +1,8 @@
-## Aktueller Quellstand: Version `0.2.1`
+## Aktueller Quellstand: 0.2.2 (unveröffentlicht)
+
+Einheitliche lokale Lade-, Hilfe- und Statusmeldungen (RPAddOns #30). Eine Login-Zeile mit TOC-Version (moderne/Legacy-API, sonst ?), Klassenfarbe, geladen/inaktiv und tatsächlichem Hilfebefehl. DE/EN/FR für Login und gemeinsame Status-/Debug-Texte nach Client-Sprache; RP-Ausgabesprache unabhängig. Standalone-Helfer, keine neue Abhängigkeit oder Änderung an Chatversand, RP-Texten, SavedVariables oder Makros. Ältere individuelle Diagnose-/Fehlermeldungen bleiben in ihrer bisherigen Sprache. Prüfen im Live-Client steht aus.
+
+## Historischer Quellstand: Version `0.2.1`
 
 Neuer manueller Furor-Schlüssel `RECKLESS_SWINGS` für Reckless Swings (Forever-ID `1329555`), ohne Zielnamen, für DE/EN/FR. 50 allgemeine RP-Schlüssel und 440 Rassenpools je Sprache. Zentrale Cast-Zuordnung in RPChatMod/RPTextStudio separat; Ingame-Abnahme offen. Siehe [Zauberschlüssel-Audit](docs/SPELL_KEY_AUDIT.md).
 

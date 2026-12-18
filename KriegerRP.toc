@@ -1,11 +1,12 @@
 ## Interface: 16001
-## Title: Krieger RP
+## Title: KriegerRP
 ## Notes: Mehrsprachige, volkstypische Krieger-Rollenspieltexte
-## Version: 0.2.1
+## Version: 0.2.2
 ## SavedVariablesPerCharacter: KriegerRP_CharacterDB
 ## OptionalDeps: RPChatMod
 
 config\Settings.lua
+core\Console.lua
 locales\Init.lua
 locales\deDE\Texts.lua
 locales\deDE\Racial.lua
