@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LOCALES = ("deDE", "enUS", "frFR")
 CLASS_KEYS = ["ARMOR_CHECK","WEAPON_DRILL","FORMATION","BATTLEFIELD_AID","BANNER_OATH","AFTER_BATTLE"]
 EXPECTED = 50
-VERSION = "0.2.3"
+VERSION = "0.2.4"
 
 
 class CreativeRpExpansion(unittest.TestCase):

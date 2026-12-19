@@ -1,5 +1,6 @@
 -- SPDX-License-Identifier: MPL-2.0
 local _, addon = ...
+local L = addon.Console.L
 SLASH_KRIEGERRP1 = "/krp"
 SLASH_KRIEGERRP2 = "/kriegerrp"
 
@@ -19,7 +20,7 @@ end
 
 local function listKeys(mode)
     if mode ~= "" and mode ~= "racial" and mode ~= "all" then
-        notify("Benutzung: /krp list [racial|all]", "error")
+        notify(L("Benutzung: /krp list [racial|all]", "Usage: /krp list [racial|all]", "Utilisation : /krp list [racial|all]"), "error")
         return
     end
     local found = {}
@@ -58,7 +59,7 @@ local function listKeys(mode)
     local names = {}
     for key in pairs(found) do names[#names + 1] = key end
     table.sort(names)
-    notify("Schluessel (" .. (mode == "" and "aktuell" or mode) .. "): " .. #names)
+    notify(L("Schlüssel (", "Keys (", "Clés (") .. (mode == "" and L("aktuell", "current", "actuel") or mode) .. "): " .. #names)
     if #names == 0 then return end
     -- Split into bounded chat lines rather than printing a huge list.
     for i = 1, #names, 6 do
@@ -85,13 +86,13 @@ end
 
 local function status()
     local db = addon.db
-    notify("Text " .. db.textChance .. "% | Cooldown " .. db.cooldown ..
-        "s | Volkstexte " .. db.racialTextChance .. "%")
-    notify("Sprache " .. db.outputLanguage .. " | Kanal " .. db.chatChannel)
-    notify("Ambient " .. (db.ambientEnabled and "an" or "aus") ..
-        " | Chance " .. db.ambientChance .. "% | Intervall " ..
+    notify(L("Text ", "Text ", "Texte ") .. db.textChance .. L("% | Cooldown ", "% | Cooldown ", "% | Recharge ") .. db.cooldown ..
+        L("s | Volkstexte ", "s | Racial texts ", "s | Textes raciaux ") .. db.racialTextChance .. "%")
+    notify(L("Sprache ", "Language ", "Langue ") .. db.outputLanguage .. L(" | Kanal ", " | Channel ", " | Canal ") .. db.chatChannel)
+    notify(L("Ambient ", "Ambient ", "Ambiance ") .. (db.ambientEnabled and L("an", "on", "actif") or L("aus", "off", "inactif")) ..
+        L(" | Chance ", " | Chance ", " | Chance ") .. db.ambientChance .. L("% | Intervall ", "% | Interval ", "% | Intervalle ") ..
         db.ambientMinInterval .. "-" .. db.ambientMaxInterval .. "s" ..
-        " | Kampf " .. (db.ambientInCombat and "an" or "aus"))
+        L(" | Kampf ", " | Combat ", " | Combat ") .. (db.ambientInCombat and L("an", "on", "actif") or L("aus", "off", "inactif")))
 end
 
 local function debug()
@@ -100,12 +101,12 @@ local function debug()
     local data = addon.localeData[addon.db.outputLanguage] or addon.localeData.deDE
     local count = 0
     for key in pairs((data and data.texts) or {}) do count = count + 1 end
-    notify("Bereit=" .. tostring(addon.ready) ..
-        " | Klasse=" .. tostring(class) .. " | Volk=" .. tostring(race))
-    notify("Katalog=" .. count .. " | DB=" .. type(addon.db) ..
+    notify(L("Bereit=", "Ready=", "Prêt=") .. tostring(addon.ready) ..
+        L(" | Klasse=", " | Class=", " | Classe=") .. tostring(class) .. L(" | Volk=", " | Race=", " | Race=") .. tostring(race))
+    notify(L("Katalog=", "Catalog=", "Catalogue=") .. count .. " | DB=" .. type(addon.db) ..
         " | RPChatMod=" .. tostring(type(_G.RPChatMod) == "table") ..
-        " | Ambient vorgemerkt=" .. tostring(addon.HasPendingAmbient and addon.HasPendingAmbient()))
-    notify("Cooldown verbleibend=" .. math.floor(addon.CooldownRemaining() or 0) .. "s")
+        L(" | Ambient vorgemerkt=", " | Ambient pending=", " | Ambiance en attente=") .. tostring(addon.HasPendingAmbient and addon.HasPendingAmbient()))
+    notify(L("Cooldown verbleibend=", "Cooldown remaining=", "Recharge restante=") .. math.floor(addon.CooldownRemaining() or 0) .. "s")
 end
 
 local function ambient(arguments)
@@ -114,32 +115,32 @@ local function ambient(arguments)
     tail = tail or ""
     if action == "test" and tail == "" then
         if not addon.TryAmbient(nil, true) then
-            notify("Ambient derzeit blockiert (Klasse, Kampf, Cooldown oder Textchance).", "warning")
+            notify(L("Ambient derzeit blockiert (Klasse, Kampf, Cooldown oder Textchance).", "Ambient currently blocked (class, combat, cooldown or text chance).", "Ambiance bloquée (classe, combat, recharge ou chance de texte)."), "warning")
         end
     elseif (action == "on" or action == "off") and tail == "" then
         addon.db.ambientEnabled = action == "on"
         addon.ResetAmbientTimer()
-        notify("Automatisches Ambient: " .. (addon.db.ambientEnabled and "an" or "aus"))
+        notify(L("Automatisches Ambient: ", "Automatic ambient: ", "Ambiance automatique : ") .. (addon.db.ambientEnabled and L("an", "on", "actif") or L("aus", "off", "inactif")))
     elseif action == "status" and tail == "" then
         status()
     elseif action == "chance" then
         local n = integer(tail, 100)
-        if not n then notify("Benutzung: /krp ambient chance 0-100", "error"); return end
+        if not n then notify(L("Benutzung: /krp ambient chance 0-100", "Usage: /krp ambient chance 0-100", "Utilisation : /krp ambient chance 0-100"), "error"); return end
         addon.db.ambientChance = n
-        notify("Ambient-Chance: " .. n .. "%")
+        notify(L("Ambient-Chance: ", "Ambient chance: ", "Chance ambiante : ") .. n .. "%")
     elseif action == "combat" and (tail == "on" or tail == "off") then
         addon.db.ambientInCombat = tail == "on"
-        notify("Ambient im Kampf: " .. tail)
+        notify(L("Ambient im Kampf: ", "Ambient in combat: ", "Ambiance en combat : ") .. tail)
     elseif action == "interval" then
         local a, b = tail:match("^(%d+)%s+(%d+)$")
         local min, max = integer(a, 7200, 30), integer(b, 7200, 30)
         if not min or not max or min > max then
-            notify("Benutzung: /krp ambient interval MIN MAX (30-7200s)", "error")
+            notify(L("Benutzung: /krp ambient interval MIN MAX (30-7200s)", "Usage: /krp ambient interval MIN MAX (30-7200s)", "Utilisation : /krp ambient interval MIN MAX (30-7200s)"), "error")
             return
         end
         addon.db.ambientMinInterval, addon.db.ambientMaxInterval = min, max
         addon.ResetAmbientTimer()
-        notify("Ambient-Intervall: " .. min .. "-" .. max .. "s")
+        notify(L("Ambient-Intervall: ", "Ambient interval: ", "Intervalle ambiant : ") .. min .. "-" .. max .. "s")
     else
         notify("/krp ambient [test|on|off|status|chance 0-100|combat on/off|interval MIN MAX]", "error")
     end
@@ -148,12 +149,12 @@ end
 local function help()
     notify("/krp help | status | debug | list [racial|all]")
     addon.CommandHelp("/krp")
-    notify("/krp <SCHLUESSEL> (z.B. SHIELD_BLOCK), /krp ambient [test|on|off|status]")
+    notify(L("/krp <SCHLÜSSEL> (z.B. SHIELD_BLOCK), /krp ambient [test|on|off|status]", "/krp <KEY> (e.g. SHIELD_BLOCK), /krp ambient [test|on|off|status]", "/krp <CLÉ> (p. ex. SHIELD_BLOCK), /krp ambient [test|on|off|status]"))
     notify("/krp chance 0-100 | cooldown 0-3600 | racial 0-100")
     notify("/krp ambient chance 0-100 | combat on/off | interval MIN MAX")
     notify("/krp language deDE|enUS|frFR")
     notify("/krp channel SAY|YELL|AUTO|PARTY|RAID|INSTANCE_CHAT")
-    notify("*...* sind /me-Emotes. Passive Talenttexte nur per /krp, nicht per /cast.")
+    notify(L("*...* sind /me-Emotes. Passive Talenttexte nur per /krp, nicht per /cast.", "*...* marks /me emotes. Passive talent texts only via /krp, not /cast.", "*...* marque les emotes /me. Textes de talents passifs uniquement via /krp, pas /cast."))
 end
 
 local function MusicCommand(argument)
@@ -164,22 +165,22 @@ local function MusicCommand(argument)
     elseif command == "chance" then
         local n = tonumber(value)
         if not n or n ~= math.floor(n) or n < 0 or n > 100 then
-            notify("Benutzung: /krp music chance 0-100", "error")
+            notify(L("Benutzung: /krp music chance 0-100", "Usage: /krp music chance 0-100", "Utilisation : /krp music chance 0-100"), "error")
             return
         end
         addon.db.musicChance = n
     elseif command ~= "" and command ~= "status" then
-        notify("Benutzung: /krp music on|off|status|chance 0-100", "error")
+        notify(L("Benutzung: /krp music on|off|status|chance 0-100", "Usage: /krp music on|off|status|chance 0-100", "Utilisation : /krp music on|off|status|chance 0-100"), "error")
         return
     end
-    notify("MusicRP: " .. (addon.db.musicEnabled and "an" or "aus") .. " | Chance " .. tostring(addon.db.musicChance) .. "%")
+    notify(L("MusicRP: ", "MusicRP: ", "MusicRP : ") .. (addon.db.musicEnabled and L("an", "on", "actif") or L("aus", "off", "inactif")) .. L(" | Chance ", " | Chance ", " | Chance ") .. tostring(addon.db.musicChance) .. "%")
 end
 
 SlashCmdList["KRIEGERRP"] = function(message)
     local input = (message or ""):match("^%s*(.-)%s*$")
     local command, arg = input:match("^(%S+)%s*(.-)%s*$")
     command, arg = command and command:lower() or "help", arg or ""
-    if not addon.ready or type(addon.db) ~= "table" then notify("Noch nicht initialisiert.", "error"); return end
+    if not addon.ready or type(addon.db) ~= "table" then notify(L("Noch nicht initialisiert.", "Not initialized yet.", "Pas encore initialisé."), "error"); return end
     if command == "lang" and arg == "" and addon.HasPersonalTextKey("LANG") then
         addon.TryText("LANG")
         return
@@ -193,18 +194,18 @@ SlashCmdList["KRIEGERRP"] = function(message)
     elseif command == "ambient" then ambient(arg)
     elseif command == "language" or command == "lang" then
         local lang = languages[arg:lower()]
-        if not lang then notify("Benutzung: /krp language deDE|enUS|frFR", "error"); return end
+        if not lang then notify(L("Benutzung: /krp language deDE|enUS|frFR", "Usage: /krp language deDE|enUS|frFR", "Utilisation : /krp language deDE|enUS|frFR"), "error"); return end
         addon.db.outputLanguage = lang
-        notify("Textsprache: " .. lang)
+        notify(L("Textsprache: ", "Text language: ", "Langue du texte : ") .. lang)
     elseif command == "channel" then
         local ch = arg:upper()
-        if not channels[ch] then notify("Ungueltiger Kanal.", "error"); return end
+        if not channels[ch] then notify(L("Ungültiger Kanal.", "Invalid channel.", "Canal invalide."), "error"); return end
         addon.db.chatChannel = ch
-        notify("Kanal: " .. ch .. " (Emotes bleiben /me)")
+        notify(L("Kanal: ", "Channel: ", "Canal : ") .. ch .. L(" (Emotes bleiben /me)", " (emotes remain /me)", " (les emotes restent en /me)"))
     elseif command == "chance" or command == "cooldown" or command == "racial" then
         local limit = command == "cooldown" and 3600 or 100
         local n = integer(arg, limit)
-        if not n then notify("Benutzung: /krp " .. command .. " 0-" .. limit, "error"); return end
+        if not n then notify(L("Benutzung: /krp ", "Usage: /krp ", "Utilisation : /krp ") .. command .. " 0-" .. limit, "error"); return end
         local field = command == "chance" and "textChance" or
             (command == "cooldown" and "cooldown" or "racialTextChance")
         addon.db[field] = n
@@ -213,7 +214,7 @@ SlashCmdList["KRIEGERRP"] = function(message)
     else
         local key = input:upper()
         if not (addon.localeData.deDE.texts or {})[key] and not addon.HasPersonalTextKey(key) then
-            notify("Unbekannter Faehigkeits-Schluessel: " .. key .. " (/krp list)", "error")
+            notify(L("Unbekannter Fähigkeits-Schlüssel: ", "Unknown ability key: ", "Clé de technique inconnue : ") .. key .. " (/krp list)", "error")
             return
         end
         addon.TryText(key)
