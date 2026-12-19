@@ -76,10 +76,10 @@ for _, case in ipairs({
     {"music chance 101", "Benutzung: /krp music chance 0-100"},
     {"music invalid", "Benutzung: /krp music on|off|status|chance 0-100"},
     {"language invalid", "Benutzung: /krp language deDE|enUS|frFR"},
-    {"channel INVALID", "Ungueltiger Kanal."},
+    {"channel INVALID", "Ungültiger Kanal."},
     {"chance 101", "Benutzung: /krp chance 0-100"},
     {"racial 101", "Benutzung: /krp racial 0-100"},
-    {"invalid", "Unbekannter Faehigkeits-Schluessel: INVALID (/krp list)"},
+    {"invalid", "Unbekannter Fähigkeits-Schlüssel: INVALID (/krp list)"},
 }) do
     env.SlashCmdList.KRIEGERRP(case[1])
     assert(state.messages[#state.messages]==prefix.."|cffFF6060"..case[2].."|r")

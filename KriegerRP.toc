@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: KriegerRP
 ## Notes: Mehrsprachige, volkstypische Krieger-Rollenspieltexte
-## Version: 0.2.3
+## Version: 0.2.4
 ## SavedVariablesPerCharacter: KriegerRP_CharacterDB
 ## OptionalDeps: RPChatMod
 
