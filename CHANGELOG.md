@@ -1,3 +1,5 @@
+# Changelog
+
 ## Aktueller Quellstand: 0.2.4 (unveröffentlicht)
 
 Sprachharmonisierung (RPAddOns #30): individuelle lokale Hilfe-, Status-, Debug-, Listen- und Fehlermeldungen nach Client-Sprache DE/EN/FR, einschließlich vorhandener Warn-/Fehlerpfade. Technische Kennungen, Befehlsgrammatik und RP-Ausgabesprache bleiben unabhängig. Keine Änderung an RP-Texten, Chatversand, Zaubererkennung, Makros oder SavedVariables. Quiet Login unverändert. Automatisierte Tests; Live-Abnahme offen.
@@ -27,8 +29,6 @@ Einheitliche lokale Lade-, Hilfe- und Statusmeldungen (RPAddOns #30). Eine Login
 - Version `0.1.6` entspricht der TOC.
 - Gemeinsame Konsolenhilfe, Status, Debug, Sprachalias lang und lesende Abfragen. Keine Änderung der Textpools oder SavedVariables.
 
-# Changelog
-
 ## Historischer Quellstand: 0.1.5 (unveröffentlicht)
 
 Version `0.1.5` entspricht der aktuellen TOC.
@@ -47,7 +47,6 @@ Version `0.1.5` entspricht der aktuellen TOC.
 - TOC auf 0.1.3 aktualisiert, inklusive neuer MusicRP-Datei für Installation/Updates via RPTextStudio.
 - Regressionstests für die neuen Einstellungen und Textpools.
 
-
 Alle Angaben beziehen sich auf Quellstände. Ein Merge, ein Installer-Build
 und eine erfolgreiche WoW-Ingame-Prüfung werden **nicht** vorausgesetzt.
 
@@ -60,6 +59,7 @@ und eine erfolgreiche WoW-Ingame-Prüfung werden **nicht** vorausgesetzt.
 ## 0.1.1 (unveröffentlicht: Kriegerstimmen statt Kampflog)
 
 ### Kreative Textsammlungen
+
 - **Alle 43 Fähigkeitskataloge in Deutsch, Englisch und Französisch neu geschrieben**:
   vier situative Grundvarianten pro Fähigkeit (je zwei Dialoge, zwei
   `/me`-Emotes). Für 22 Feindfähigkeiten kommen jeweils zwei gezielte
@@ -78,6 +78,7 @@ und eine erfolgreiche WoW-Ingame-Prüfung werden **nicht** vorausgesetzt.
   Schutzgedanke, untoter Sarkasmus und weitere Volksstimmen.
 
 ### Qualität und Kompatibilität
+
 - /say und /me je Textpool ausgewogen, Markierung `*...` für /me.
 - `%s` nur für 22 ausdrücklich feindbezogene Ziel-Pools;
   keine Zielnamen in allgemeinen, volkstypischen oder Ambient-Texten.
@@ -95,6 +96,7 @@ der erweiterten Inhalte sind vor einem Release noch erforderlich.
 ## 0.1.0 (Entwicklungsstand, noch unveröffentlicht)
 
 ### Hinzugefügt
+
 - Eigenständiges KriegerRP-AddOn mit `/krp` und `/kriegerrp`.
 - 43 RP-Schlüssel (42 Einträge des geprüften Forever-Beta-Zauberbuchs plus
   `DEVASTATE` als zusätzlichen Erzähltext).
@@ -111,6 +113,7 @@ der erweiterten Inhalte sind vor einem Release noch erforderlich.
 - Lua-Smoke-Tests und statische Katalog-/Lizenzprüfungen.
 
 ### Geändert
+
 - Textchance von 100 % auf 30 % und Cooldown von 0 auf 20 Sekunden für
   **neue Charaktere** angeglichen. Bereits gespeicherte Werte bleiben erhalten.
 - Ambient-Chance 70 %, Intervalle 180 bis 420 Sekunden und standardmäßig
@@ -123,6 +126,7 @@ der erweiterten Inhalte sind vor einem Release noch erforderlich.
   nicht unnötig lang werden.
 
 ### Hinweise
+
 - Eine RP-Makrozeile beweist keinen erfolgreichen Fähigkeitseinsatz.
 - Passiver `TACTICAL_MASTERY`-Schlüssel ist nur erzählerisch abrufbar.
 - `DEVASTATE` ist hier kein bestätigter eigenständig wirkbarer Zauber.
