@@ -149,6 +149,7 @@ end
 local function help()
     notify("/krp help | status | debug | list [racial|all]")
     addon.CommandHelp("/krp")
+    notify("/krp personal chance [0-100]")
     notify(L("/krp <SCHLÜSSEL> (z.B. SHIELD_BLOCK), /krp ambient [test|on|off|status]", "/krp <KEY> (e.g. SHIELD_BLOCK), /krp ambient [test|on|off|status]", "/krp <CLÉ> (p. ex. SHIELD_BLOCK), /krp ambient [test|on|off|status]"))
     notify("/krp chance 0-100 | cooldown 0-3600 | racial 0-100")
     notify("/krp ambient chance 0-100 | combat on/off | interval MIN MAX")
@@ -185,6 +186,7 @@ SlashCmdList["KRIEGERRP"] = function(message)
         addon.TryText("LANG")
         return
     end
+    if addon.HandlePersonalChanceCommand and addon.HandlePersonalChanceCommand(command, arg, "/krp") then return end
     if addon.HandleCommandQuery(command, arg, "/krp") then return end
     if command == "help" or command == "?" then help()
     elseif command == "status" then addon.CommandStatus()
